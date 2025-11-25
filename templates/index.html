@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniTask - Gerenciador Acadêmico</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- NAVBAR: Só aparece logado -->
+    <nav id="navbar" class="hidden">
+        <div class="nav-brand">UniTask <span style="font-size:0.8rem; color: #ef4444;">(Sessão Segura)</span></div>
+        <div class="nav-links">
+            <button onclick="navigate('dashboard')" id="btn-dash" class="nav-btn active">Tarefas</button>
+            <button onclick="navigate('profile')" id="btn-prof" class="nav-btn">Perfil</button>
+            <button onclick="navigate('settings')" id="btn-conf" class="nav-btn">Configurações</button>
+            <button onclick="logout()" class="nav-btn logout-btn">Sair</button>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- PÁGINA: LOGIN -->
+        <div id="login-page" class="card fade-in">
+            <h2>Acesso Acadêmico</h2>
+            <div class="alert-box">
+                ℹ️ Segurança Ativa: Ao recarregar a página, a sessão será encerrada automaticamente.
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit">Entrar</button>
+                <p class="text-center text-sm" style="margin-top:10px;">
+                    Novo por aqui? <span class="link" onclick="showRegister()">Crie sua conta</span>
+                </p>
+            </form>
+        </div>
+
+        <!-- PÁGINA: REGISTRO -->
+        <div id="register-page" class="card hidden fade-in">
+            <h2>Criar Conta</h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Nome Completo</label>
+                    <input type="text" id="reg-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Institucional</label>
+                    <input type="email" id="reg-email" required>
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="reg-password" required minlength="6">
+                </div>
+                <button type="submit">Cadastrar</button>
+                <button type="button" class="secondary" onclick="showLogin()">Voltar ao Login</button>
+            </form>
+        </div>
+
+        <!-- PÁGINA: DASHBOARD -->
+        <div id="dashboard-page" class="card hidden fade-in">
+            <h2>Quadro de Tarefas</h2>
+            <p class="text-center user-greeting">Bem-vindo!</p>
+            <hr class="divider">
+
+            <form onsubmit="addTask(event)" style="display:flex; gap:10px; margin-bottom:20px;">
+                <input type="text" id="task-title" placeholder="Matéria/Tarefa (ex: Cálculo - Lista 2)" required style="flex:2;">
+                <input type="date" id="task-date" required style="flex:1;">
+                <button type="submit" style="width:auto; margin-top:0;">+</button>
+            </form>
+
+            <div id="task-list"></div>
+        </div>
+
+        <!-- PÁGINA: PERFIL -->
+        <div id="profile-page" class="card hidden fade-in">
+            <h2>Carteira do Estudante</h2>
+            <div style="text-align: center;">
+                <div class="avatar-circle">🎓</div>
+                <h3 id="profile-name">Carregando...</h3>
+                <p id="profile-email" style="color:#9ca3af">...</p>
+                <div class="status-badge">Matriculado</div>
+            </div>
+        </div>
+
+        <!-- PÁGINA: CONFIGURAÇÕES -->
+        <div id="settings-page" class="card hidden fade-in">
+            <h2>Configurações da Conta</h2>
+            <div class="setting-item">
+                <span>Notificações por Email</span>
+                <input type="checkbox" checked>
+            </div>
+            <div class="setting-item">
+                <span>Modo Escuro</span>
+                <span style="color: #34d399">Ativado</span>
+            </div>
+            <hr class="divider">
+            <button class="delete-account-btn" onclick="handleDeleteAccount()">Excluir Minha Conta Permanentemente</button>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+:root {
+    --primary: #8b5cf6; /* Roxo vibrante */
+    --primary-hover: #7c3aed;
+    --bg: #111827;      /* Fundo muito escuro */
+    --card: #1f2937;    /* Cinza escuro cards */
+    --text: #f9fafb;
+    --danger: #ef4444;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    margin: 0; display: flex; flex-direction: column; min-height: 100vh;
+}
+
+/* NAVBAR */
+nav {
+    background: #0f172a; border-bottom: 1px solid #374151;
+    padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center;
+}
+.nav-brand { font-weight: 700; font-size: 1.2rem; color: var(--text); }
+.nav-links { display: flex; gap: 10px; }
+
+.nav-btn {
+    background: transparent; border: none; color: #9ca3af;
+    cursor: pointer; padding: 8px 12px; font-weight: 600; font-size: 0.95rem;
+    transition: 0.2s; border-radius: 6px; width: auto; margin-top: 0;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.05); color: #fff; }
+.nav-btn.active { color: var(--primary); background: rgba(139,92,246, 0.1); }
+.logout-btn:hover { color: var(--danger); background: rgba(239,68,68, 0.1); }
+
+/* CONTAINER */
+.container {
+    flex: 1; display: flex; justify-content: center; align-items: flex-start;
+    padding-top: 50px;
+}
+
+/* CARDS */
+.card {
+    background: var(--card); padding: 2.5rem; border-radius: 12px;
+    width: 100%; max-width: 450px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5);
+}
+
+.fade-in { animation: fadeIn 0.4s ease-out; }
+@keyframes fadeIn { from {opacity:0; transform:translateY(10px);} to {opacity:1; transform:translateY(0);} }
+
+.hidden { display: none !important; }
+
+/* FORM ELEMENTS */
+h2 { color: var(--primary); margin-top:0; text-align: center; margin-bottom: 20px;}
+label { display: block; margin-bottom: 6px; font-size: 0.9rem; color: #d1d5db; }
+input {
+    width: 100%; padding: 12px; margin-bottom: 0;
+    border-radius: 6px; border: 1px solid #374151;
+    background: #111827; color: white; box-sizing: border-box;
+}
+.form-group { margin-bottom: 15px; }
+
+button {
+    width: 100%; padding: 12px; margin-top: 10px;
+    background: var(--primary); color: white; border: none; border-radius: 6px;
+    cursor: pointer; font-weight: 600; transition: 0.2s;
+}
+button:hover { background: var(--primary-hover); }
+button.secondary { background: transparent; border: 1px solid #4b5563; }
+
+/* UTILITARIOS */
+.alert-box {
+    background: rgba(127, 29, 29, 0.5); border: 1px solid #7f1d1d;
+    color: #fca5a5; padding: 12px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 20px;
+}
+.divider { border: 0; border-top: 1px solid #374151; margin: 20px 0; }
+.text-center { text-align: center; }
+.link { color: var(--primary); text-decoration: underline; cursor: pointer; }
+
+/* TAREFAS LISTA */
+.task-item {
+    background: #111827; padding: 12px 16px; border-radius: 8px; margin-bottom: 8px;
+    border-left: 3px solid var(--primary);
+    display: flex; justify-content: space-between; align-items: center;
+}
+.del-btn { width: auto; margin:0; padding: 4px 8px; background: transparent; color: #6b7280; }
+.del-btn:hover { color: var(--danger); background: transparent; }
+
+/* PERFIL */
+.avatar-circle {
+    width: 100px; height: 100px; background: #374151; border-radius: 50%;
+    margin: 0 auto 15px; display:flex; align-items:center; justify-content:center; font-size:3rem;
+}
+.status-badge {
+    background: rgba(16, 185, 129, 0.2); color: #34d399; display: inline-block;
+    padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; margin-top: 10px;
+}
+
+/* CONFIG */
+.setting-item {
+    display: flex; justify-content: space-between; padding: 12px 0;
+}
+.delete-account-btn { background: #dc2626; margin-top: 20px; }
+.delete-account-btn:hover { background: #b91c1c; }
